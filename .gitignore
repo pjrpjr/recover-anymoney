@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+.env.*
+rate_cards/data/rate_cards.db
+rate_cards/data/rate_cards.db-*
+rate_cards/data/raw/
+rate_cards/data/logs/
+engine/tests/datasets/
+web/verify_output/
+workpaper_out/
+benchmark_suite/tmp_downloads/
+benchmark_suite/public_benchmark_report.json

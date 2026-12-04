@@ -1,0 +1,14 @@
+vendor_id,vendor_name,invoice_number,invoice_date,payment_date,due_date,amount,currency,payment_channel,po_number,bol_number,branch_or_location,item_sku,quantity,unit_price,memo,is_recurring_contract,status
+V-100,Apex Industrial Supply,INV-2026-8801,2026-10-05,2026-10-07,2026-11-04,3450.00,USD,ACH,,,,,1,,Q4 facility supplies,false,paid
+V-100,Apex Industrial Supply,INV-2026-8801,2026-10-05,2026-10-10,2026-11-04,3450.00,USD,ACH,,,,,1,,Q4 facility supplies,false,paid
+V-101,Meridian Freight Advisory,INV-004120,2026-10-08,2026-10-10,2026-11-07,2800.00,USD,ACH,,,,,1,,Routing optimization,false,paid
+V-101,Meridian Freight Advisory,INV4120-DUP,2026-10-12,2026-10-14,2026-11-11,2800.00,USD,ACH,,,,,1,,Routing optimization,false,paid
+V-102,Northstar Creative Agency,BILL-901,2026-10-11,2026-10-11,2026-10-11,1950.00,USD,CARD,,,,,1,,Brand sprint invoice,false,paid
+V-102,Northstar Creative Agency,BILL-902,2026-10-11,2026-10-15,2026-11-10,1950.00,USD,ACH,,,,,1,,Brand sprint invoice,false,paid
+V-200,Precision CNC Equipment,INV-777,2026-10-02,2026-10-02,2026-11-01,5000.00,USD,WIRE,,,,,1,,Partial payment 1 of 2 (50% deposit),false,paid
+V-200,Precision CNC Equipment,INV-777,2026-10-02,2026-10-18,2026-11-01,5000.00,USD,WIRE,,,,,1,,Partial payment 2 of 2 (final 50% balance),false,paid
+V-201,Metro Office Properties,RENT-2026-09,2026-09-01,2026-09-02,2026-09-30,6500.00,USD,ACH,,,,,1,,Monthly office lease,true,paid
+V-201,Metro Office Properties,RENT-2026-10,2026-10-01,2026-10-02,2026-10-31,6500.00,USD,ACH,,,,,1,,Monthly office lease,true,paid
+V-202,Reversal Cloud Vendors,INV-REV-400,2026-10-04,2026-10-05,2026-11-03,920.00,USD,ACH,,,,,1,,Original charge,false,paid
+V-202,Reversal Cloud Vendors,INV-REV-400,2026-10-05,2026-10-06,2026-11-04,920.00,USD,ACH,,,,,1,,Duplicate charge,false,paid
+V-202,Reversal Cloud Vendors,INV-REV-400,2026-10-07,2026-10-07,2026-10-07,-920.00,USD,CREDIT_MEMO,,,,,1,,Credit memo refund,false,credit_memo

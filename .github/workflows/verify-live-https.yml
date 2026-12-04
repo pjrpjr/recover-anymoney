@@ -1,0 +1,47 @@
+name: Verify Live HTTPS Zero-Upload Portal (Playwright Chromium)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Live HTTPS URL of Zero-Upload Portal"
+        required: false
+        default: "https://pjrpjr.github.io/recover-anymoney/"
+  workflow_run:
+    workflows: ["Deploy Zero-Upload Portal to GitHub Pages"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-https:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright Chromium
+        run: |
+          python3 -m pip install --upgrade pip playwright
+          python3 -m playwright install chromium
+
+      - name: Run Live HTTPS Zero-Upload Proof against Published Portal
+        env:
+          TARGET_URL: ${{ github.event.inputs.target_url || 'https://pjrpjr.github.io/recover-anymoney/' }}
+        run: |
+          python3 web/verify_live_https.py --url "$TARGET_URL"
+
+      - name: Upload Live HTTPS Zero-Upload Proof Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-https-zero-upload-proof
+          path: |
+            web/verify_output/live_https_proof.json
+            web/verify_output/live_https_xray.png

@@ -1,0 +1,283 @@
+{
+  "schema_version": "2.0.0",
+  "engine_generation": 2,
+  "product_name": "Recover-AnyMoney",
+  "compliance": {
+    "zero_upl": true,
+    "zero_custody": true,
+    "zero_contingency": true,
+    "attestation_header": "Prepared as deterministic billing-reconciliation arithmetic workpapers by Recover-AnyMoney software. This package is not legal, tax, or claims-adjusting counsel and does not create any representative, fiduciary, or custodial relationship. The account holder reviews, validates, and submits all billing inquiries or carrier refund requests directly under its own account and retains 100% of any credits or refunds issued.",
+    "pricing_tiers_usd_cents": {
+      "startup_cloud_saas": 49500,
+      "midmarket_multi_vector": 99500,
+      "enterprise_full_year_terraform": 149500,
+      "monthly_watchdog": 29900
+    },
+    "forbidden_compliance_phrases": [
+      "legal advice",
+      "attorney-client",
+      "we represent you",
+      "on your behalf as legal counsel",
+      "contingency fee",
+      "percentage of recovery",
+      "we collect funds",
+      "escrow your refund",
+      "public adjuster",
+      "demand letter under penalty of lawsuit"
+    ]
+  },
+  "vector1_cloud": {
+    "unattached_ebs_min_days": 14,
+    "idle_nat_min_hours": 168,
+    "idle_nat_max_gb_processed": "0.01",
+    "steady_state_sp_min_hours_ratio": "0.70",
+    "steady_state_sp_min_hours_absolute": "336",
+    "steady_state_sp_min_period_days": 14,
+    "edp_discount_tolerance_bps": 300,
+    "default_1yr_sp_discount_bps": 2800,
+    "legacy_min_savings_bps": 500,
+    "egress_min_gb": "1000",
+    "egress_min_cost_cents": 9000,
+    "cloudflare_r2_egress_per_gb_usd": "0.00",
+    "cloudflare_r2_storage_per_gb_month_usd": "0.015",
+    "fallback_rates_usd": {
+      "aws_ebs_gp2_gb_month": "0.10",
+      "aws_ebs_gp3_gb_month": "0.08",
+      "aws_nat_gateway_hour": "0.045",
+      "aws_eip_idle_hour": "0.005",
+      "aws_internet_egress_gb": "0.09",
+      "azure_internet_egress_gb": "0.087",
+      "gcp_internet_egress_gb": "0.12"
+    },
+    "legacy_gen_upgrade_map": {
+      "m4": "m6i",
+      "m5": "m6i",
+      "c4": "c6i",
+      "c5": "c6i",
+      "r4": "r6i",
+      "r5": "r6i",
+      "t2": "t3",
+      "i3": "i3en",
+      "d2_v2": "d2s_v5",
+      "d4_v2": "d4s_v5",
+      "d4s_v3": "d4s_v5",
+      "d8s_v3": "d8s_v5"
+    },
+    "legacy_estimated_penalty_bps": {
+      "m4": 1200,
+      "m5": 800,
+      "c4": 1400,
+      "c5": 800,
+      "r4": 1500,
+      "r5": 900,
+      "t2": 1000,
+      "i3": 1000,
+      "d2_v2": 1500,
+      "d4_v2": 1500,
+      "d4s_v3": 1000,
+      "d8s_v3": 1000
+    },
+    "exclusion_tag_pairs": [
+      ["ha", "standby"],
+      ["dr", "warm"],
+      ["dr", "standby"],
+      ["dr", "cold"],
+      ["dr", "active_passive"],
+      ["role", "failover"],
+      ["role", "standby"],
+      ["purpose", "disaster_recovery"],
+      ["purpose", "failover"],
+      ["purpose", "backup"],
+      ["backup", "immutable"],
+      ["retention", "immutable"],
+      ["retention", "compliance"],
+      ["legal_hold", "true"],
+      ["litigation_hold", "true"],
+      ["workload", "batch"],
+      ["workload", "ephemeral"],
+      ["workload", "ml_training"]
+    ],
+    "exclusion_tag_keywords": [
+      "ha:standby",
+      "dr:warm",
+      "dr:standby",
+      "backup:immutable",
+      "aws:backup",
+      "legal_hold",
+      "litigation_hold",
+      "disaster_recovery",
+      "warm_standby",
+      "active_passive",
+      "failover"
+    ],
+    "edp_tag_keys": [
+      "edp",
+      "ppa",
+      "private_pricing",
+      "enterprise_discount",
+      "custom_pricing"
+    ]
+  },
+  "vector2_saas": {
+    "zombie_inactive_days": 60,
+    "offboarding_grace_days": 7,
+    "silent_hike_min_bps": 500,
+    "excluded_employment_statuses": [
+      "on_leave",
+      "parental_leave",
+      "medical_leave",
+      "sabbatical",
+      "fmla"
+    ],
+    "excluded_zombie_roles": [
+      "service_account",
+      "bot",
+      "shared_mailbox",
+      "integration"
+    ],
+    "admin_email_prefixes": [
+      "admin@",
+      "security@",
+      "it-admin@",
+      "sysadmin@",
+      "secops@",
+      "devops@"
+    ]
+  },
+  "vector3_ap": {
+    "fuzzy_duplicate_window_days": 21,
+    "dual_channel_window_days": 14,
+    "recurring_retainer_min_days": 25,
+    "recurring_retainer_max_days": 35,
+    "recurring_memo_keywords": [
+      "retainer",
+      "monthly rent",
+      "office lease",
+      "monthly audit",
+      "insurance premium",
+      "monthly service fee",
+      "monthly hosting",
+      "recurring"
+    ],
+    "milestone_keywords": [
+      "milestone",
+      "installment",
+      "phase",
+      "tranche",
+      "progress billing",
+      "deposit",
+      "draw",
+      "part 1",
+      "part 2"
+    ],
+    "split_payment_keywords": [
+      "partial",
+      "split",
+      "tranche",
+      "installment",
+      "deposit",
+      "balance",
+      "final payment",
+      "progress",
+      "1 of 2",
+      "2 of 2",
+      "1 of 3",
+      "2 of 3",
+      "3 of 3",
+      "part 1",
+      "part 2",
+      "50%"
+    ]
+  },
+  "vector4_freight": {
+    "default_dim_divisors": {
+      "UPS": 139,
+      "FEDEX": 139,
+      "USPS": 166,
+      "FREIGHT_LTL": 139
+    },
+    "gsr_claim_window_days": {
+      "UPS": 15,
+      "FEDEX": 15,
+      "USPS": 30
+    },
+    "gsr_eligible_services": [
+      "next day air",
+      "next day air early",
+      "next day air saver",
+      "2nd day air a.m.",
+      "worldwide express",
+      "priority overnight",
+      "first overnight",
+      "standard overnight",
+      "2day a.m.",
+      "priority mail express",
+      "express mail"
+    ],
+    "non_gsr_exception_keywords": [
+      "weather",
+      "storm",
+      "snow",
+      "blizzard",
+      "flood",
+      "hurricane",
+      "tornado",
+      "wildfire",
+      "earthquake",
+      "force majeure",
+      "act of god",
+      "natural disaster",
+      "catastrophe",
+      "receiver closed",
+      "recipient closed",
+      "business closed",
+      "closed on",
+      "unavailable",
+      "refused",
+      "bad address",
+      "incorrect address",
+      "invalid address",
+      "incomplete address",
+      "address correction",
+      "suite missing",
+      "suite number missing",
+      "insufficient address",
+      "customs",
+      "clearance",
+      "brokerage",
+      "inspection",
+      "customer request",
+      "security delay",
+      "regulatory",
+      "strike",
+      "work stoppage",
+      "government action",
+      "missed delivery"
+    ],
+    "peak_gsr_suspension_windows": [
+      {"carrier": "UPS", "start_mmdd": "11-20", "end_mmdd": "12-31"},
+      {"carrier": "FEDEX", "start_mmdd": "11-20", "end_mmdd": "12-31"}
+    ],
+    "statutory_citations": {
+      "49_CFR_378": {
+        "citation": "49 CFR Part 378 (and 49 U.S.C. § 13710(a)(3)(B))",
+        "title": "Procedures Governing the Processing, Investigation, and Disposition of Overcharge, Duplicate Payment, or Overcollection Claims",
+        "claim_window_days": 180,
+        "source_url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-378"
+      },
+      "USPS_DMM_604_9_5_5": {
+        "citation": "USPS Domestic Mail Manual (DMM) 604.9.5.5",
+        "title": "Priority Mail Express Postage Refund Guarantee",
+        "claim_window_days": 30,
+        "source_url": "https://pe.usps.com/text/dmm300/604.htm"
+      }
+    }
+  },
+  "vector5_statutory": {
+    "integer_qty_tolerance_cents": 0,
+    "fractional_qty_tolerance_cents": 1,
+    "cfr_378_window_days": 180,
+    "cfr_378_critical_days_remaining": 14,
+    "cfr_378_urgent_days_remaining": 30
+  }
+}

@@ -1,0 +1,90 @@
+name: External CI Verification (Tests, JS Parity, Live APIs & Public Benchmarks)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run Core Python Engine Unit Tests (Zero ResourceWarnings)
+        run: |
+          PYTHONPATH=engine/python:engine/tests python3 -W error::ResourceWarning -m unittest \
+            engine/tests/test_money_and_schemas.py \
+            engine/tests/test_rate_card_loader.py \
+            engine/tests/test_vector1_cloud.py \
+            engine/tests/test_vector2_saas.py \
+            engine/tests/test_vector3_ap.py \
+            engine/tests/test_vector4_freight.py \
+            engine/tests/test_vector5_statutory.py \
+            engine/tests/test_workpaper_and_e2e.py -v
+
+      - name: Run Adversarial Red-Team Suite (Engine, Gen2, Security, Math, Web/MCP, Rate Cards)
+        run: |
+          PYTHONPATH=.:engine/python:engine/tests/redteam python3 -W error::ResourceWarning -m unittest \
+            engine/tests/redteam/test_redteam_adversarial.py \
+            engine/tests/redteam/test_redteam_gen2_generalization.py \
+            engine/tests/redteam/test_redteam_security_and_math.py \
+            engine/tests/redteam/test_redteam_gen3_web_mcp.py \
+            engine/tests/redteam/test_redteam_rate_cards.py -v
+
+      - name: Run MCP & Loopback HTTP Security Tests (Zero ResourceWarnings)
+        run: |
+          python3 -W error::ResourceWarning -m unittest mcp_server/test_mcp_server.py -v
+
+      - name: Run Browser JS Engine Parity Tests (Node.js)
+        run: |
+          node web/test_js_engine.mjs
+
+      - name: Run Multi-MB Deterministic Benchmark Suite (12 Datasets, >30 MB)
+        run: |
+          PYTHONPATH=engine/python python3 engine/tests/run_benchmarks.py --regenerate
+
+      - name: Verify Live Upstream Official Pricing & Statutory Endpoints (AWS, Azure, eCFR)
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          checks = [
+              ("aws_index", "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json"),
+              ("azure_retail", "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&$top=5"),
+              ("ecfr_titles", "https://www.ecfr.gov/api/versioner/v1/titles.json"),
+          ]
+          for name, url in checks:
+              req = urllib.request.Request(url, headers={"User-Agent": "Recover-AnyMoney-CI/3.0"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  assert resp.status == 200, f"{name} returned {resp.status}"
+                  body = resp.read(2048)
+                  assert len(body) > 100
+                  print(f"[PASS] {name}: HTTP {resp.status}")
+          PY
+
+      - name: Run Open Public Third-Party Benchmarks (FOCUS 1.0, SF Vouchers, Chicago Payments)
+        run: |
+          python3 benchmark_suite/run_public_benchmarks.py
+
+      - name: Upload External Verification Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-ci-verification-reports
+          path: |
+            benchmark_suite/public_benchmark_report.json
+            engine/tests/datasets/benchmark_results.json

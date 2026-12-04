@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self' https://checkout.creem.io https://test-checkout.creem.io https://creem.io">
+  <title>Recover-AnyMoney — Zero-Upload 15-Second Leakage X-Ray</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">R$</span>
+        <div>
+          <h1>Recover-AnyMoney</h1>
+          <p class="subtitle">Zero-Upload 15-Second Deterministic Billing X-Ray &amp; Flat-Fee Workpaper Engine</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="privacy-pill" class="pill pill-green" title="Verified via PerformanceResourceTiming">0 bytes uploaded</span>
+        <span id="ratecard-pill" class="pill pill-blue">Loading official rate cards...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Zero-Upload Dropzone (MM-01) -->
+    <section class="panel hero-panel" aria-label="Zero-Upload Local Scanner">
+      <div class="hero-header">
+        <div>
+          <h2>Prove Exact Recoverable Dollars Locally in &lt; 15 Seconds</h2>
+          <p class="muted">
+            Drop AWS CUR, FinOps FOCUS v1.0+, Azure Cost, GCP Billing, SaaS/IdP, AP Ledger, or UPS/FedEx/USPS invoice CSVs.
+            Every row is parsed inside an isolated browser Web Worker using official public SKU &amp; statutory tables.
+            <strong>Zero customer billing rows ever leave your device.</strong>
+          </p>
+        </div>
+        <div class="metric-strip">
+          <div class="mini-metric">
+            <span class="mini-label">Customer Bytes Sent</span>
+            <strong id="metric-outbound-bytes" class="mono accent-green">0 B</strong>
+          </div>
+          <div class="mini-metric">
+            <span class="mini-label">Scan Time</span>
+            <strong id="metric-elapsed" class="mono">—</strong>
+          </div>
+          <div class="mini-metric">
+            <span class="mini-label">Rows Audited</span>
+            <strong id="metric-rows" class="mono">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop billing CSV files or click to browse">
+        <input id="file-input" type="file" accept=".csv,.txt" multiple hidden>
+        <div class="dropzone-title">Drop CSV Billing Exports Here (or Click to Select Files)</div>
+        <div class="dropzone-sub">
+          Supports multi-MB AWS CUR · FinOps FOCUS v1.0+ · Azure Cost · GCP Billing · Okta/Ramp SaaS · QuickBooks/NetSuite AP · UPS/FedEx/USPS
+        </div>
+      </div>
+
+      <div class="sample-bar">
+        <span class="sample-label">Or run 1-click anonymized local samples:</span>
+        <button type="button" class="btn btn-secondary sample-btn" data-sample="./samples/focus_sample.csv" data-name="focus_sample.csv">FinOps FOCUS 1.0 (CC BY 4.0)</button>
+        <button type="button" class="btn btn-secondary sample-btn" data-sample="./samples/sample_aws_cur_waste.csv" data-name="sample_aws_cur_waste.csv">AWS CUR Waste</button>
+        <button type="button" class="btn btn-secondary sample-btn" data-sample="./samples/sample_saas_seats.csv" data-name="sample_saas_seats.csv">SaaS Seat Creep</button>
+        <button type="button" class="btn btn-secondary sample-btn" data-sample="./samples/sample_ap_ledger.csv" data-name="sample_ap_ledger.csv">AP Duplicate Ledger</button>
+        <button type="button" class="btn btn-secondary sample-btn" data-sample="./samples/sample_parcel_freight.csv" data-name="sample_parcel_freight.csv">UPS/FedEx/USPS Parcel</button>
+        <button type="button" id="btn-run-all-samples" class="btn btn-primary">Run All 5-Vector Demo</button>
+      </div>
+
+      <details class="devtools-guide">
+        <summary>Verify Zero-Upload Privacy in Browser DevTools (IM-11 Proof)</summary>
+        <ol>
+          <li>Open DevTools (<code>Cmd+Option+I</code> / <code>F12</code>) and select the <strong>Network</strong> tab.</li>
+          <li>Click <strong>Clear</strong> after initial page load (which fetches only static public <code>data/browser_rate_card.json</code> and <code>data/rules.json</code>).</li>
+          <li>Drop any multi-MB billing CSV into the box above. Observe <strong>0 outbound requests</strong> and <strong>0 bytes transmitted</strong> during scanning and workpaper compilation.</li>
+        </ol>
+      </details>
+
+      <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Dollarized 5-Vector Leakage X-Ray -->
+    <section id="results-section" class="panel hidden" aria-label="5-Vector Leakage X-Ray Results">
+      <div class="results-header">
+        <div>
+          <h2>5-Vector Leakage X-Ray</h2>
+          <p id="audit-meta" class="muted mono"></p>
+        </div>
+        <div class="totals-cluster">
+          <div class="total-box primary-total">
+            <span class="total-label">Immediate / Period Recoverable</span>
+            <strong id="total-recoverable" class="total-value mono">$0.00</strong>
+          </div>
+          <div class="total-box">
+            <span class="total-label">Annualized Impact</span>
+            <strong id="total-annualized" class="total-value mono">$0.00</strong>
+          </div>
+          <div class="total-box">
+            <span class="total-label">Verified Findings / Suppressed Guards</span>
+            <strong id="total-counts" class="total-value mono">0 / 0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="vector-grid">
+        <div class="vector-card">
+          <span class="vec-tag">V1 · CLOUD</span>
+          <strong id="vec-V1_CLOUD" class="vec-amount mono">$0.00</strong>
+          <span class="vec-desc">EBS gp2-&gt;gp3, Orphans, NAT/EIP, 1-Yr SP/RI, Legacy, Egress vs R2</span>
+        </div>
+        <div class="vector-card">
+          <span class="vec-tag">V2 · SAAS</span>
+          <strong id="vec-V2_SAAS" class="vec-amount mono">$0.00</strong>
+          <span class="vec-desc">Post-Offboarding, Zombie Seats, Duplicates, Silent Renewal Hikes</span>
+        </div>
+        <div class="vector-card">
+          <span class="vec-tag">V3 · AP LEDGER</span>
+          <strong id="vec-V3_AP" class="vec-amount mono">$0.00</strong>
+          <span class="vec-desc">Exact &amp; Fuzzy Duplicates, Card+ACH Double Pay, PO Rate Overcharges</span>
+        </div>
+        <div class="vector-card">
+          <span class="vec-tag">V4 · FREIGHT</span>
+          <strong id="vec-V4_FREIGHT" class="vec-amount mono">$0.00</strong>
+          <span class="vec-desc">Late GSR, DIM Weight Math, Commercial Res-Surcharge, Void Labels</span>
+        </div>
+        <div class="vector-card">
+          <span class="vec-tag">V5 · STATUTORY</span>
+          <strong id="vec-V5_STATUTORY" class="vec-amount mono">$0.00</strong>
+          <span class="vec-desc">Line Arithmetic, Tax-Exempt Mischarges, 49 CFR 378 180-Day Windows</span>
+        </div>
+      </div>
+
+      <!-- Browser-Local Workpaper Pack Export -->
+      <div class="workpaper-bar">
+        <h3>Browser-Local Evidence Workpaper Exports (OWASP-Safe &amp; Allowlisted)</h3>
+        <div class="export-buttons">
+          <button type="button" class="btn btn-secondary export-btn" data-export="disputeCsv" data-filename="01_DISPUTE_LINE_ITEMS.csv">Dispute CSV</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="terraformHcl" data-filename="02_remediation.tf">Terraform (.tf)</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="cloudCliSh" data-filename="03_cloud_remediation.sh">Dry-Run CLI (.sh)</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="carrierCsv" data-filename="04_CARRIER_CLAIM_SCHEDULE.csv">Carrier Claim CSV</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="vendorMemosMd" data-filename="05_VENDOR_CREDIT_MEMO_TEMPLATES.md">Vendor Credit Memos (.md)</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="attestationTxt" data-filename="COMPLIANCE_ATTESTATION.txt">Compliance Attestation</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="reportJson" data-filename="06_AUDIT_REPORT.json">Audit JSON</button>
+        </div>
+      </div>
+
+      <!-- Filterable Findings Table -->
+      <div class="table-controls">
+        <label for="filter-vector">Vector:</label>
+        <select id="filter-vector">
+          <option value="ALL">All Vectors</option>
+          <option value="V1_CLOUD">V1 Cloud</option>
+          <option value="V2_SAAS">V2 SaaS</option>
+          <option value="V3_AP">V3 AP Ledger</option>
+          <option value="V4_FREIGHT">V4 Freight</option>
+          <option value="V5_STATUTORY">V5 Statutory</option>
+        </select>
+        <input id="filter-search" type="search" placeholder="Filter by rule, provider, resource ID, citation...">
+      </div>
+
+      <div class="table-wrap">
+        <table class="findings-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Vector / Rule</th>
+              <th>Provider / Vendor</th>
+              <th>Reference</th>
+              <th class="num">Billed</th>
+              <th class="num">Expected</th>
+              <th class="num">Recoverable</th>
+              <th>Objective Formula &amp; Official Citation</th>
+            </tr>
+          </thead>
+          <tbody id="findings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Transparent Flat-Fee Workpaper Packs (MM-04 + Creem MoR) -->
+    <section class="panel pricing-panel" aria-label="Flat-Fee Workpaper License Tiers">
+      <h2>Transparent Flat-Fee Workpaper Packs (Zero Revenue-Share · $0 Fund Custody)</h2>
+      <p class="muted">
+        Keep 100% of your recovered cash. Replace 20%-35% third-party agency splits with objective accounting workpapers you submit directly under your own accounts.
+        Processed by Creem (Merchant of Record). Zero billing rows are ever transmitted during checkout.
+      </p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <h3>Startup Cloud + SaaS</h3>
+          <div class="tier-price mono">$495 <span>one-time</span></div>
+          <ul>
+            <li>Vector 1 Cloud + Vector 2 SaaS Audit</li>
+            <li>OWASP-Safe Dispute CSVs &amp; Credit Memos</li>
+            <li>Executable Terraform &amp; Dry-Run CLI Scripts</li>
+          </ul>
+          <button type="button" class="btn btn-primary checkout-btn" data-tier="startup_495">Unlock $495 Workpaper Pack</button>
+        </div>
+        <div class="tier-card tier-featured">
+          <h3>Mid-Market 5-Vector Dossier</h3>
+          <div class="tier-price mono">$995 <span>one-time</span></div>
+          <ul>
+            <li>All 5 Vectors (Cloud, SaaS, AP, Freight, Statutory)</li>
+            <li>49 CFR Part 378 &amp; USPS DMM 604.9.5.5 Schedules</li>
+            <li>Full SHA-256 Evidence Manifest &amp; Templates</li>
+          </ul>
+          <button type="button" class="btn btn-primary checkout-btn" data-tier="midmarket_995">Unlock $995 Dossier</button>
+        </div>
+        <div class="tier-card">
+          <h3>Enterprise Full-Year + Terraform</h3>
+          <div class="tier-price mono">$1,495 <span>one-time</span></div>
+          <ul>
+            <li>Full 12-Month Multi-Account &amp; Multi-Entity Pack</li>
+            <li>Production Terraform + Snapshot-Guarded CLI</li>
+            <li>Executive Controller Rollup &amp; MCP Server Access</li>
+          </ul>
+          <button type="button" class="btn btn-primary checkout-btn" data-tier="enterprise_1495">Unlock $1,495 Enterprise Pack</button>
+        </div>
+        <div class="tier-card">
+          <h3>Continuous Monthly Watchdog</h3>
+          <div class="tier-price mono">$299 <span>/ month</span></div>
+          <ul>
+            <li>Monthly 5-Vector Billing Drift &amp; Renewal Watch</li>
+            <li>180-Day 49 CFR 378 Deadline Countdown Alerts</li>
+            <li>Live AWS/Azure/R2 Official Rate-Card Updates</li>
+          </ul>
+          <button type="button" class="btn btn-secondary checkout-btn" data-tier="watchdog_299">Start $299/mo Watchdog</button>
+        </div>
+      </div>
+      <div id="checkout-status" class="checkout-status hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Official Provenance & Zero-UPL Compliance Footer -->
+    <section class="panel compliance-panel" aria-label="Official Rate-Card Provenance and Compliance Notice">
+      <h3>Official Rate-Card Provenance &amp; Software Compliance Boundary</h3>
+      <p id="provenance-summary" class="mono muted"></p>
+      <p id="compliance-attestation" class="muted"></p>
+      <div class="citations-row">
+        <span>AWS Bulk Price List API</span>
+        <span>Microsoft Azure Retail Prices API</span>
+        <span>FinOps FOCUS v1.0+ (CC BY 4.0)</span>
+        <span>Cloudflare R2 ($0.00/GB Egress)</span>
+        <span>eCFR 49 CFR Part 378</span>
+        <span>USPS DMM 604.9.5.5 &amp; 113</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

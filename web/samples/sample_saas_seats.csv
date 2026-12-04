@@ -1,0 +1,12 @@
+vendor,workspace_id,workspace_env,user_email,employee_id,employment_status,termination_date,last_active_date,audit_as_of_date,seat_tier,monthly_cost,prorated,legal_hold,role,billing_period
+Salesforce,ws-sfdc-prod,prod,former.ae@demo-co.example,EMP-101,terminated,2026-08-10,2026-08-09,2026-10-31,Enterprise,150.00,false,false,user,2026-10
+Salesforce,ws-sfdc-prod,prod,former.sdr@demo-co.example,EMP-102,terminated,2026-07-20,2026-07-18,2026-10-31,Enterprise,150.00,false,false,user,2026-10
+Figma,ws-figma-main,prod,dormant.pm@demo-co.example,EMP-201,active,,2026-06-15,2026-10-31,Organization,45.00,false,false,user,2026-10
+Figma,ws-figma-main,prod,dormant.eng@demo-co.example,EMP-202,active,,2026-07-02,2026-10-31,Organization,45.00,false,false,user,2026-10
+Notion,ws-notion-eng,prod,jordan.ops@demo-co.example,EMP-301,active,,2026-10-29,2026-10-31,Business,20.00,false,false,user,2026-10
+Notion,ws-notion-ops,prod,jordan.ops@demo-co.example,EMP-301,active,,2026-10-27,2026-10-31,Business,20.00,false,false,user,2026-10
+Google Workspace,ws-gw-main,prod,archived.counsel@demo-co.example,EMP-401,terminated,2026-05-01,2026-04-30,2026-10-31,Vault,18.00,false,true,user,2026-10
+Figma,ws-figma-main,prod,parental.leave@demo-co.example,EMP-402,on_leave,,2026-06-01,2026-10-31,Organization,45.00,false,false,user,2026-10
+Datadog,ws-dd-prod,prod,admin@demo-co.example,EMP-403,active,,2026-10-30,2026-10-31,Enterprise,31.00,false,false,admin,2026-10
+Datadog,ws-dd-staging,staging,admin@demo-co.example,EMP-403,active,,2026-10-29,2026-10-31,Enterprise,31.00,false,false,admin,2026-10
+Slack,ws-slack-main,prod,active.dev@demo-co.example,EMP-501,active,,2026-10-30,2026-10-31,Pro,15.00,false,false,user,2026-10

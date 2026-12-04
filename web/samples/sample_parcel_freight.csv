@@ -1,0 +1,11 @@
+carrier,invoice_number,invoice_date,tracking_number,service_level,ship_date,guaranteed_delivery_date,actual_delivery_date,delay_exception_code,manifest_status,first_scan_date,actual_weight_lb,billed_weight_lb,length_in,width_in,height_in,contract_dim_divisor,charge_type,billed_amount,expected_base_rate,rate_per_lb,destination_address_type,commercial_verified,audit_as_of_date
+UPS,INV-UPS-1001,2026-10-18,1Z999AAGSR00001,Next Day Air,2026-10-14,2026-10-15T10:30:00Z,2026-10-15T15:15:00Z,NONE,delivered,2026-10-14,4,4,10,8,6,,FREIGHT,74.50,,,commercial,true,2026-10-22
+USPS,INV-USPS-2001,2026-10-18,9405511GSR00002,Priority Mail Express,2026-10-14,2026-10-15T18:00:00Z,2026-10-16T11:20:00Z,NONE,delivered,2026-10-14,2,2,10,8,4,,FREIGHT,36.80,,,commercial,true,2026-10-22
+UPS,INV-UPS-1001,2026-10-18,1Z999AADIM00003,Ground,2026-10-14,2026-10-17T20:00:00Z,2026-10-17T14:00:00Z,NONE,delivered,2026-10-14,6,28,18,14,10,,FREIGHT,54.00,32.00,2.00,commercial,true,2026-10-22
+FEDEX,INV-FDX-3001,2026-10-18,7946447RES00004,Home Delivery,2026-10-14,2026-10-17T20:00:00Z,2026-10-17T15:00:00Z,NONE,delivered,2026-10-14,8,8,10,10,8,,RESIDENTIAL_SURCHARGE,6.15,,,commercial_dock,true,2026-10-22
+FEDEX,INV-FDX-3001,2026-10-18,7946447VOD00005,Ground,2026-10-14,,,NONE,manifested_not_shipped,,5,5,10,8,6,,FREIGHT,21.90,,,commercial,true,2026-10-22
+UPS,INV-UPS-1001,2026-10-18,1Z999AADUP00006,Ground,2026-10-14,2026-10-17T20:00:00Z,2026-10-17T16:00:00Z,NONE,delivered,2026-10-14,7,7,10,8,6,,FREIGHT,26.40,,,commercial,true,2026-10-22
+UPS,INV-UPS-1002,2026-10-20,1Z999AADUP00006,Ground,2026-10-14,2026-10-17T20:00:00Z,2026-10-17T16:00:00Z,NONE,delivered,2026-10-14,7,7,10,8,6,,FREIGHT,26.40,,,commercial,true,2026-10-22
+UPS,INV-UPS-1001,2026-10-18,1Z999AAWTH00091,Next Day Air,2026-10-14,2026-10-15T10:30:00Z,2026-10-15T17:00:00Z,Severe Weather Delay - Louisville Hub,delivered,2026-10-14,4,4,10,8,6,,FREIGHT,68.00,,,commercial,true,2026-10-22
+FEDEX,INV-FDX-3001,2026-10-18,7946447HO00092,Ground,2026-10-14,2026-10-17T20:00:00Z,2026-10-17T15:00:00Z,NONE,delivered,2026-10-14,5,5,10,8,6,,RESIDENTIAL_SURCHARGE,6.15,,,home_office,false,2026-10-22
+UPS,INV-UPS-OLD,2026-03-01,1Z999AAOLD00093,Ground,2026-02-25,2026-02-28T20:00:00Z,2026-02-28T15:00:00Z,NONE,delivered,2026-02-25,5,5,10,8,6,,RESIDENTIAL_SURCHARGE,6.15,,,commercial_dock,true,2026-10-22
